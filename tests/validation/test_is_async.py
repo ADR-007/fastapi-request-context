@@ -1,5 +1,9 @@
 """Tests for is_async function."""
 
+from collections.abc import Coroutine
+from inspect import markcoroutinefunction
+from typing import Any
+
 from fastapi_request_context.validation import is_async
 
 
@@ -10,6 +14,17 @@ def test_async_function() -> None:
         pass
 
     assert is_async(async_func) is True
+
+
+def test_marked_coroutine_function() -> None:
+    async def async_func() -> None:
+        pass
+
+    @markcoroutinefunction
+    def marked_func() -> Coroutine[Any, Any, None]:
+        return async_func()
+
+    assert is_async(marked_func) is True
 
 
 def test_sync_function() -> None:

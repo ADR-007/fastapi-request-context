@@ -199,7 +199,7 @@ async def test_middleware():
         assert "x-request-id" in response.headers
 ```
 
-**Testing Context**: Use pytest-asyncio with async fixtures
+**Testing Context**: Use AnyIO's pytest plugin with async fixtures
 ```python
 async def test_context():
     adapter = ContextVarsAdapter()
@@ -303,7 +303,7 @@ all = ["context-logging>=0.7.0", "python-json-logger>=2.0.0"]
 ### GitHub Actions Workflows
 
 **.github/workflows/ci.yaml** - Runs on every push/PR:
-- Tests on Python 3.12, 3.13
+- Tests on Python 3.12 through 3.15 and the Python 3.16 prerelease
 - Tests across FastAPI 0.100, 0.110, 0.115
 - Linting (ruff, mypy)
 - Coverage reporting to codecov
