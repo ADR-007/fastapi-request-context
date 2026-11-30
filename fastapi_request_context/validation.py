@@ -6,7 +6,6 @@ async middleware. This module provides utilities to check that all routes and
 dependencies are async.
 """
 
-import asyncio
 import inspect
 import logging
 from collections.abc import Callable
@@ -29,12 +28,12 @@ def is_async(func: Callable[..., Any]) -> bool:
     Returns:
         True if the function is async, False otherwise.
     """
-    if asyncio.iscoroutinefunction(func):
+    if inspect.iscoroutinefunction(func):
         return True
 
     # Check for callable classes with async __call__
     if hasattr(func, "__call__"):  # noqa: B004
-        return asyncio.iscoroutinefunction(func.__call__)
+        return inspect.iscoroutinefunction(func.__call__)
 
     return False  # pragma: no cover
 

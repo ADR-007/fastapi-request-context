@@ -11,6 +11,12 @@ from fastapi_request_context import RequestContextMiddleware
 
 
 @pytest.fixture
+def anyio_backend() -> str:
+    """Run async tests on asyncio."""
+    return "asyncio"
+
+
+@pytest.fixture
 def app() -> FastAPI:
     """Create a basic FastAPI app."""
     return FastAPI()

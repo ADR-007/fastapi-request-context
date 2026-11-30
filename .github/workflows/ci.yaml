@@ -15,6 +15,9 @@ jobs:
       fail-fast: true
       matrix:
         py:
+          - "3.16"
+          - "3.15"
+          - "3.14"
           - "3.13"
           - "3.12"
     steps:
@@ -33,14 +36,13 @@ jobs:
       - name: Install tox
         run: uv tool install tox --with tox-uv
 
-      - name: Setup test suite
-        run: tox -vv --notest
-
       - name: Run test suite
-        run: tox --skip-pkg-install
+        env:
+          PYTHON_VERSION: ${{ matrix.py }}
+        run: tox -e "py${PYTHON_VERSION/./}"
 
   lint:
-    name: lint (3.13)
+    name: lint (3.15)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -52,20 +54,17 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Set up Python 3.13
-        run: uv python install 3.13
+      - name: Set up Python 3.15
+        run: uv python install 3.15
 
       - name: Install tox
-        run: uv tool install tox --with tox-uv
-
-      - name: Setup test suite
-        run: tox -vv --notest
+        run: uv tool install --python 3.15 tox --with tox-uv
 
       - name: Run lint
         run: tox -e lint
 
   coverage:
-    name: coverage (3.13)
+    name: coverage (3.15)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -77,14 +76,11 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Set up Python 3.13
-        run: uv python install 3.13
+      - name: Set up Python 3.15
+        run: uv python install 3.15
 
       - name: Install tox
-        run: uv tool install tox --with tox-uv
-
-      - name: Setup test suite
-        run: tox -vv --notest
+        run: uv tool install --python 3.15 tox --with tox-uv
 
       - name: Run coverage
         run: tox -e coverage

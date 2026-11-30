@@ -38,7 +38,7 @@ class SimpleContextFormatter(logging.Formatter):
         separator: Separator between context key-value pairs.
     """
 
-    def __init__(  # noqa: PLR0913
+    def __init__(  # noqa: PLR0913, PLR0917
         self,
         fmt: str | None = None,
         datefmt: str | None = None,
